@@ -34,6 +34,10 @@ public class MainActivity extends Activity {
     private static final int REQ_CAMERA = 101;
     private static final int REQ_NOTIF = 102;
 
+    private static final String PAYPAL_URL =
+            "https://www.paypal.com/donate/?business=vincenzodicanio%40gmail.com"
+                    + "&no_recurring=0&item_name=Offrimi+un+caff%C3%A8";
+
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private SharedPreferences prefs;
 
@@ -59,6 +63,7 @@ public class MainActivity extends Activity {
     private TextView permBatteryStatus;
     private Button btnBattery;
     private Button btnSave;
+    private Button btnPaypal;
     private TextView diagText;
 
     private final List<String> appLabels = new ArrayList<>();
@@ -117,6 +122,7 @@ public class MainActivity extends Activity {
         permBatteryStatus = findViewById(R.id.permBatteryStatus);
         btnBattery = findViewById(R.id.btnBattery);
         btnSave = findViewById(R.id.btnSave);
+        btnPaypal = findViewById(R.id.btnPaypal);
         diagText = findViewById(R.id.diagText);
 
         // Initial values from saved settings.
@@ -186,6 +192,8 @@ public class MainActivity extends Activity {
         });
 
         btnBattery.setOnClickListener(v -> openBatterySettings());
+
+        btnPaypal.setOnClickListener(v -> openPayPal());
 
         setupEdgeToEdge();
         loadApps();
@@ -507,6 +515,15 @@ public class MainActivity extends Activity {
                     startMotionService();
                 }
             }
+        }
+    }
+
+    private void openPayPal() {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(PAYPAL_URL)));
+        } catch (Exception e) {
+            Toast.makeText(this, "Nessun browser disponibile per aprire PayPal",
+                    Toast.LENGTH_LONG).show();
         }
     }
 

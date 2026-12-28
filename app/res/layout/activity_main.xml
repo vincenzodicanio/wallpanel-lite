@@ -397,12 +397,37 @@
             android:text="Salva impostazioni"
             android:textColor="#04121A" />
 
+        <!-- Supporto -->
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/SectionLabel"
+                android:text="SUPPORTA IL PROGETTO" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Se ti piace WallPanel Lite, puoi offrirmi un caffè con PayPal."
+                android:textColor="@color/text_dim"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnPaypal"
+                style="@style/Btn"
+                android:layout_width="match_parent"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_button_secondary"
+                android:text="☕ Offrimi un caffè con PayPal"
+                android:textColor="@color/text" />
+        </LinearLayout>
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:gravity="center"
-            android:text="WallPanel Lite 1.5 · ispirato a WallPanel"
+            android:text="WallPanel Lite 1.6 · ispirato a WallPanel"
             android:textColor="@color/text_faint"
             android:textSize="12sp" />
     </LinearLayout>
