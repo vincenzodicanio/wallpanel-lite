@@ -4,7 +4,7 @@ App Android leggera e senza dipendenze esterne per usare un tablet come pannello
 (kiosk) in ambiente Home Assistant o, più in generale, come display sempre accesso con
 screensaver meteo.
 
-**Versione:** 1.7 · **Pacchetto:** `xyz.wallpanel.lite` · **minSdk:** 23 (Android 6.0+) ·
+**Versione:** 1.8 · **Pacchetto:** `xyz.wallpanel.lite` · **minSdk:** 23 (Android 6.0+) ·
 **targetSdk:** 36 (Android 16)
 
 > Progetto **indipendente** ispirato a [WallPanel](https://github.com/alx-uta/wallpanel-android).
@@ -16,7 +16,7 @@ screensaver meteo.
 
 ## ☕ Offrimi un caffè
 
-[Offrimi un caffè con PayPal](https://www.paypal.com/donate/?business=vincenzodicanio@gmail.com)
+[Offrimi un caffè con PayPal](https://paypal.me/vincenzodicanio)
 
 ---
 

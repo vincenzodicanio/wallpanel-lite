@@ -34,8 +34,7 @@ public class MainActivity extends Activity {
     private static final int REQ_CAMERA = 101;
     private static final int REQ_NOTIF = 102;
 
-    private static final String PAYPAL_URL =
-            "https://www.paypal.com/donate/?business=vincenzodicanio@gmail.com";
+    private static final String PAYPAL_URL = "https://paypal.me/vincenzodicanio";
 
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private SharedPreferences prefs;
