@@ -14,6 +14,16 @@ screensaver meteo.
 
 ---
 
+## ☕ Offrimi un caffè
+
+Se ti piace WallPanel Lite e vuoi sostenere il progetto:
+
+[![Offrimi un caffè con PayPal](https://img.shields.io/badge/PayPal-Offrimi%20un%20caff%C3%A8-00457C?logo=paypal&logoColor=white)](https://www.paypal.com/donate/?business=vincenzodicanio%40gmail.com&no_recurring=0&item_name=Offrimi+un+caff%C3%A8)
+
+Link diretto: <https://www.paypal.com/donate/?business=vincenzodicanio%40gmail.com&no_recurring=0&item_name=Offrimi+un+caff%C3%A8>
+
+---
+
 ## Funzionalità
 
 - **Rilevamento movimento con fotocamera frontale** tramite Camera2: frame a bassa
