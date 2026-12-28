@@ -93,6 +93,7 @@ public class ScreensaverActivity extends Activity {
     @SuppressWarnings("deprecation")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        Language.applyToActivity(this);
         super.onCreate(savedInstanceState);
         setupWindow();
 
@@ -213,7 +214,8 @@ public class ScreensaverActivity extends Activity {
     }
 
     private void updateDate() {
-        SimpleDateFormat f = new SimpleDateFormat("EEEE d MMMM yyyy", Locale.ITALIAN);
+        Locale locale = Language.isEnglish(this) ? Locale.ENGLISH : Locale.ITALIAN;
+        SimpleDateFormat f = new SimpleDateFormat("EEEE d MMMM yyyy", locale);
         String s = f.format(new Date());
         if (s.length() > 0) {
             s = Character.toUpperCase(s.charAt(0)) + s.substring(1);
@@ -225,7 +227,7 @@ public class ScreensaverActivity extends Activity {
         if (d == null) {
             weatherIcon.setText("⛅");
             weatherTemp.setText("--°");
-            weatherDesc.setText("Meteo non disponibile");
+            weatherDesc.setText(getString(R.string.scr_weather_unavailable));
             weatherRange.setText("");
             weatherUpdated.setText("");
             showForecast(null);
@@ -234,11 +236,12 @@ public class ScreensaverActivity extends Activity {
         lastWeather = d;
         weatherIcon.setText(Weather.conditionEmoji(d.code));
         weatherTemp.setText(Math.round(d.temp) + "°");
-        weatherDesc.setText(Weather.conditionText(d.code));
-        weatherRange.setText("Min " + Math.round(d.min) + "° · Max " + Math.round(d.max)
-                + "° · Percepita " + Math.round(d.feels) + "°");
-        String time = new SimpleDateFormat("HH:mm", Locale.ITALIAN).format(new Date(d.fetchedAt));
-        weatherUpdated.setText((fromNetwork ? "Aggiornato alle " : "Ultimo aggiornamento alle ") + time);
+        weatherDesc.setText(Weather.conditionText(this, d.code));
+        weatherRange.setText(getString(R.string.scr_range_format,
+                Math.round(d.min), Math.round(d.max), Math.round(d.feels)));
+        Locale locale = Language.isEnglish(this) ? Locale.ENGLISH : Locale.ITALIAN;
+        String time = new SimpleDateFormat("HH:mm", locale).format(new Date(d.fetchedAt));
+        weatherUpdated.setText(getString(fromNetwork ? R.string.scr_updated_at : R.string.scr_last_update, time));
         showForecast(d.days);
     }
 
@@ -251,7 +254,8 @@ public class ScreensaverActivity extends Activity {
         }
         forecastRow.setVisibility(View.VISIBLE);
         SimpleDateFormat parser = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
-        SimpleDateFormat weekday = new SimpleDateFormat("EEE d", Locale.ITALIAN);
+        Locale locale = Language.isEnglish(this) ? Locale.ENGLISH : Locale.ITALIAN;
+        SimpleDateFormat weekday = new SimpleDateFormat("EEE d", locale);
         for (int i = 0; i < 3; i++) {
             View col = (View) forecastDay[i].getParent();
             if (i >= days.size()) {
@@ -262,7 +266,7 @@ public class ScreensaverActivity extends Activity {
             Weather.DayForecast f = days.get(i);
             String label;
             if (i == 0) {
-                label = "Domani";
+                label = getString(R.string.scr_tomorrow);
             } else {
                 label = "";
                 try {
@@ -279,7 +283,7 @@ public class ScreensaverActivity extends Activity {
             forecastDay[i].setText(label);
             forecastIcon[i].setText(Weather.conditionEmoji(f.code));
             forecastTemp[i].setText(Math.round(f.max) + "° / " + Math.round(f.min) + "°");
-            String desc = Weather.conditionText(f.code);
+            String desc = Weather.conditionText(this, f.code);
             if (f.precipMm >= 0.1f) {
                 desc += " · " + String.format(Locale.ITALIAN, "%.1f mm", f.precipMm);
             }
@@ -298,8 +302,9 @@ public class ScreensaverActivity extends Activity {
             } else if (lastWeather == null) {
                 showWeather(null, false);
             } else {
-                weatherUpdated.setText("Meteo non raggiungibile · ultimo dati alle "
-                        + new SimpleDateFormat("HH:mm", Locale.ITALIAN).format(new Date(lastWeather.fetchedAt)));
+                Locale locale = Language.isEnglish(this) ? Locale.ENGLISH : Locale.ITALIAN;
+                String time = new SimpleDateFormat("HH:mm", locale).format(new Date(lastWeather.fetchedAt));
+                weatherUpdated.setText(getString(R.string.scr_unreachable, time));
             }
         });
     }

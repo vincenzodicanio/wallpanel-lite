@@ -21,6 +21,7 @@ public class SplashActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        Language.applyToActivity(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
 

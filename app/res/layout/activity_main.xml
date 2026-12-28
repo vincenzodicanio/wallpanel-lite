@@ -18,7 +18,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="WallPanel Lite"
+            android:text="@string/app_name"
             android:textColor="@color/text"
             android:textSize="28sp"
             android:textStyle="bold" />
@@ -27,7 +27,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Schermo sveglio al movimento, screensaver con orologio e meteo, app preferita al risveglio."
+            android:text="@string/app_tagline"
             android:textColor="@color/text_dim"
             android:textSize="14sp" />
 
@@ -42,17 +42,59 @@
             android:paddingTop="12dp"
             android:paddingRight="16dp"
             android:paddingBottom="12dp"
-            android:text="Servizio non attivo"
+            android:text="@string/main_status_inactive"
             android:textColor="@color/text_dim"
             android:textSize="14sp"
             android:textStyle="bold" />
+
+        <!-- Lingua -->
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/SectionLabel"
+                android:text="@string/section_language" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/language_hint"
+                android:textColor="@color/text_dim"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnLanguageItalian"
+                    style="@style/Btn"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_button_secondary"
+                    android:text="@string/lang_italian"
+                    android:textColor="@color/text" />
+
+                <Button
+                    android:id="@+id/btnLanguageEnglish"
+                    style="@style/Btn"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="10dp"
+                    android:background="@drawable/bg_button_secondary"
+                    android:text="@string/lang_english"
+                    android:textColor="@color/text" />
+            </LinearLayout>
+        </LinearLayout>
 
         <!-- Avvio -->
         <LinearLayout style="@style/Card">
 
             <TextView
                 style="@style/SectionLabel"
-                android:text="SERVIZIO" />
+                android:text="@string/section_service" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -66,7 +108,7 @@
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_button_primary"
-                    android:text="Avvia servizio"
+                    android:text="@string/btn_start_service"
                     android:textColor="#04121A" />
 
                 <Button
@@ -77,7 +119,7 @@
                     android:background="@drawable/bg_button_danger"
                     android:paddingLeft="18dp"
                     android:paddingRight="18dp"
-                    android:text="Ferma"
+                    android:text="@string/btn_stop"
                     android:textColor="#FCA5A5" />
             </LinearLayout>
 
@@ -87,7 +129,7 @@
                 android:layout_width="match_parent"
                 android:layout_marginTop="10dp"
                 android:background="@drawable/bg_button_secondary"
-                android:text="Anteprima screensaver"
+                android:text="@string/btn_preview_screensaver"
                 android:textColor="@color/text" />
         </LinearLayout>
 
@@ -96,7 +138,7 @@
 
             <TextView
                 style="@style/SectionLabel"
-                android:text="MOVIMENTO E SCREENSAVER" />
+                android:text="@string/section_motion" />
 
             <Switch
                 android:id="@+id/motionSwitch"
@@ -104,7 +146,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:checked="true"
-                android:text="Rileva movimento con la fotocamera frontale"
+                android:text="@string/switch_motion"
                 android:textColor="@color/text"
                 android:textSize="15sp" />
 
@@ -114,7 +156,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:checked="true"
-                android:text="Mantieni lo schermo acceso (fino allo spegnimento manuale)"
+                android:text="@string/switch_keep_on"
                 android:textColor="@color/text"
                 android:textSize="15sp" />
 
@@ -122,7 +164,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:text="Screensaver dopo (secondi dall'ultima apertura dell'app)"
+                android:text="@string/timeout_label"
                 android:textColor="@color/text"
                 android:textSize="15sp" />
 
@@ -147,7 +189,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Valore tra 5 e 3600 secondi. Default: 60. Il movimento non rimanda più il timer: allo scadere parte lo screensaver, il movimento lo chiude e riapre l'app."
+                android:text="@string/timeout_help"
                 android:textColor="@color/text_faint"
                 android:textSize="12sp" />
 
@@ -156,7 +198,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:text="Sensibilità: 5/10"
+                android:text="@string/sens_initial"
                 android:textColor="@color/text"
                 android:textSize="15sp" />
 
@@ -174,13 +216,13 @@
 
             <TextView
                 style="@style/SectionLabel"
-                android:text="APP DA MOSTRARE AL RISVEGLIO" />
+                android:text="@string/section_app" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Quando la fotocamera rileva movimento esce dallo screensaver e apre questa app. Con «Nessuna» torna alla schermata Home."
+                android:text="@string/app_help"
                 android:textColor="@color/text_dim"
                 android:textSize="13sp" />
 
@@ -199,14 +241,14 @@
 
             <TextView
                 style="@style/SectionLabel"
-                android:text="METEO (MET NORWAY · CC BY 4.0)" />
+                android:text="@string/section_weather" />
 
             <TextView
                 android:id="@+id/locationText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Località: Roma"
+                android:text="@string/location_initial"
                 android:textColor="@color/text"
                 android:textSize="15sp" />
 
@@ -223,7 +265,7 @@
                     android:layout_height="48dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_field"
-                    android:hint="Città, es. Milano"
+                    android:hint="@string/city_hint"
                     android:imeOptions="actionSearch"
                     android:inputType="textCapWords"
                     android:paddingLeft="12dp"
@@ -239,7 +281,7 @@
                     android:layout_width="wrap_content"
                     android:layout_marginLeft="10dp"
                     android:background="@drawable/bg_button_secondary"
-                    android:text="Cerca"
+                    android:text="@string/btn_search"
                     android:textColor="@color/text" />
             </LinearLayout>
 
@@ -248,7 +290,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:lineSpacingExtra="2dp"
-                android:text="Previsioni e meteo attuale: dati da MET Norway (api.met.no, CC BY 4.0). Ricerca località: © OpenStreetMap contributors (ODbL). Nessuna chiave API."
+                android:text="@string/weather_credit"
                 android:textColor="@color/text_faint"
                 android:textSize="11sp" />
         </LinearLayout>
@@ -258,7 +300,7 @@
 
             <TextView
                 style="@style/SectionLabel"
-                android:text="PERMESSI E AFFIDABILITÀ" />
+                android:text="@string/section_permissions" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -272,7 +314,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Fotocamera: verifica…"
+                    android:text="@string/perm_camera_checking"
                     android:textColor="@color/text"
                     android:textSize="14sp" />
 
@@ -281,7 +323,7 @@
                     style="@style/BtnSmall"
                     android:layout_width="wrap_content"
                     android:background="@drawable/bg_button_secondary"
-                    android:text="Concedi"
+                    android:text="@string/btn_grant"
                     android:textColor="@color/text" />
             </LinearLayout>
 
@@ -297,7 +339,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Visualizza sopra altre app: verifica…"
+                    android:text="@string/perm_overlay_checking"
                     android:textColor="@color/text"
                     android:textSize="14sp" />
 
@@ -306,7 +348,7 @@
                     style="@style/BtnSmall"
                     android:layout_width="wrap_content"
                     android:background="@drawable/bg_button_secondary"
-                    android:text="Apri"
+                    android:text="@string/btn_open"
                     android:textColor="@color/text" />
             </LinearLayout>
 
@@ -322,7 +364,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Notifiche: verifica…"
+                    android:text="@string/perm_notif_checking"
                     android:textColor="@color/text"
                     android:textSize="14sp" />
 
@@ -331,7 +373,7 @@
                     style="@style/BtnSmall"
                     android:layout_width="wrap_content"
                     android:background="@drawable/bg_button_secondary"
-                    android:text="Concedi"
+                    android:text="@string/btn_grant"
                     android:textColor="@color/text" />
             </LinearLayout>
 
@@ -347,7 +389,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Ottimizzazione batteria: verifica…"
+                    android:text="@string/perm_battery_checking"
                     android:textColor="@color/text"
                     android:textSize="14sp" />
 
@@ -356,7 +398,7 @@
                     style="@style/BtnSmall"
                     android:layout_width="wrap_content"
                     android:background="@drawable/bg_button_secondary"
-                    android:text="Apri"
+                    android:text="@string/btn_open"
                     android:textColor="@color/text" />
             </LinearLayout>
 
@@ -364,7 +406,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:text="«Visualizza sopra altre app» è obbligatorio: senza questo permesso Android blocca l'apertura dello screensaver mentre è aperta un'altra app. Disattiva l'ottimizzazione batteria per evitare che il sistema arresti il servizio."
+                android:text="@string/perm_help"
                 android:textColor="@color/text_faint"
                 android:textSize="12sp" />
         </LinearLayout>
@@ -374,7 +416,7 @@
 
             <TextView
                 style="@style/SectionLabel"
-                android:text="DIAGNOSTICA" />
+                android:text="@string/section_diagnostics" />
 
             <TextView
                 android:id="@+id/diagText"
@@ -383,7 +425,7 @@
                 android:layout_marginTop="8dp"
                 android:fontFamily="monospace"
                 android:lineSpacingExtra="2dp"
-                android:text="(nessun evento)"
+                android:text="@string/diag_empty"
                 android:textColor="@color/text_dim"
                 android:textSize="11sp" />
         </LinearLayout>
@@ -394,7 +436,7 @@
             android:layout_width="match_parent"
             android:layout_marginTop="16dp"
             android:background="@drawable/bg_button_primary"
-            android:text="Salva impostazioni"
+            android:text="@string/btn_save"
             android:textColor="#04121A" />
 
         <!-- Donazioni -->
@@ -402,7 +444,7 @@
 
             <TextView
                 style="@style/SectionLabel"
-                android:text="DONAZIONI" />
+                android:text="@string/section_donations" />
 
             <TextView
                 android:id="@+id/tvPaypal"
@@ -422,7 +464,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:gravity="center"
-            android:text="WallPanel Lite 2.3 · ispirato a WallPanel"
+            android:text="@string/main_footer"
             android:textColor="@color/text_faint"
             android:textSize="12sp" />
     </LinearLayout>

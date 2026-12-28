@@ -68,7 +68,7 @@
                     android:layout_marginTop="4dp"
                     android:gravity="start"
                     android:letterSpacing="0.04"
-                    android:text="domenica 1 gennaio 2026"
+                    android:text="@string/scr_date_placeholder"
                     android:textColor="@color/accent"
                     android:textSize="24sp"
                     android:textStyle="bold" />
@@ -113,7 +113,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:gravity="end"
-                        android:text="Meteo in aggiornamento…"
+                        android:text="@string/scr_weather_updating"
                         android:textColor="@color/text_dim"
                         android:textSize="20sp" />
 
@@ -154,7 +154,7 @@
                     android:id="@+id/forecastDay1"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Domani"
+                    android:text="@string/scr_tomorrow"
                     android:textColor="@color/accent"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -308,7 +308,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Dati meteo: MET Norway · CC BY 4.0"
+            android:text="@string/scr_weather_credit"
             android:textColor="@color/text_faint"
             android:textSize="11sp" />
 
@@ -316,7 +316,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Tocca lo schermo per uscire"
+            android:text="@string/scr_tap_exit"
             android:textColor="#475569"
             android:textSize="12sp" />
     </LinearLayout>

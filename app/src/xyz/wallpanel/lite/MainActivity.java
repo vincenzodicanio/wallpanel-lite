@@ -63,6 +63,8 @@ public class MainActivity extends Activity {
     private Button btnSave;
     private TextView tvPaypal;
     private TextView diagText;
+    private Button btnLanguageItalian;
+    private Button btnLanguageEnglish;
 
     private final List<String> appLabels = new ArrayList<>();
     private final List<String> appPackages = new ArrayList<>();
@@ -94,6 +96,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        Language.applyToActivity(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         prefs = Prefs.sp(this);
@@ -122,6 +125,8 @@ public class MainActivity extends Activity {
         btnSave = findViewById(R.id.btnSave);
         tvPaypal = findViewById(R.id.tvPaypal);
         diagText = findViewById(R.id.diagText);
+        btnLanguageItalian = findViewById(R.id.btnLanguageItalian);
+        btnLanguageEnglish = findViewById(R.id.btnLanguageEnglish);
 
         // Initial values from saved settings.
         motionSwitch.setChecked(Prefs.isMotionEnabled(this));
@@ -131,10 +136,10 @@ public class MainActivity extends Activity {
         updateSensitivityLabel(sens);
         timeoutEdit.setText(String.valueOf(Prefs.getTimeoutSec(this)));
         cityInput.setText(Prefs.getPlaceName(this));
-        locationText.setText("Località: " + Prefs.getPlaceName(this));
+        locationText.setText(getString(R.string.location_prefix, Prefs.getPlaceName(this)));
 
         // Temporary adapter so the spinner is never null before the app list loads.
-        appLabels.add("Nessuna — Home / schermo precedente");
+        appLabels.add(getString(R.string.app_none));
         appPackages.add("");
         ArrayAdapter<String> initialAdapter = new ArrayAdapter<>(
                 this, android.R.layout.simple_spinner_item, appLabels);
@@ -157,7 +162,7 @@ public class MainActivity extends Activity {
         });
 
         btnSave.setOnClickListener(v -> doSaveThen(() ->
-                Toast.makeText(this, "Impostazioni salvate", Toast.LENGTH_SHORT).show()));
+                Toast.makeText(this, getString(R.string.toast_settings_saved), Toast.LENGTH_SHORT).show()));
 
         btnStart.setOnClickListener(v -> doSaveThen(this::proceedStart));
 
@@ -192,6 +197,10 @@ public class MainActivity extends Activity {
         btnBattery.setOnClickListener(v -> openBatterySettings());
 
         tvPaypal.setOnClickListener(v -> openPayPal());
+
+        btnLanguageItalian.setOnClickListener(v -> setLanguage("it"));
+        btnLanguageEnglish.setOnClickListener(v -> setLanguage("en"));
+        updateLanguageButtons();
 
         setupEdgeToEdge();
         loadApps();
@@ -284,7 +293,7 @@ public class MainActivity extends Activity {
             statusText.setText("Servizio attivo · " + mode);
             statusText.setTextColor(getResources().getColor(R.color.ok, getTheme()));
         } else {
-            statusText.setText("Servizio non attivo");
+            statusText.setText(getString(R.string.main_status_inactive));
             statusText.setTextColor(getResources().getColor(R.color.text_dim, getTheme()));
         }
         btnStart.setEnabled(!on);
@@ -373,7 +382,7 @@ public class MainActivity extends Activity {
             btnSave.setEnabled(false);
             btnStart.setEnabled(false);
             Toast.makeText(this, "Ricerca località…", Toast.LENGTH_SHORT).show();
-            Weather.searchPlace(city, place -> {
+            Weather.searchPlace(this, city, place -> {
                 resolvingCity = false;
                 btnSave.setEnabled(true);
                 btnStart.setEnabled(!MotionService.running);
@@ -431,7 +440,7 @@ public class MainActivity extends Activity {
         resolvingCity = true;
         btnFindCity.setEnabled(false);
         Toast.makeText(this, "Ricerca località…", Toast.LENGTH_SHORT).show();
-        Weather.searchPlace(city, place -> {
+        Weather.searchPlace(this, city, place -> {
             resolvingCity = false;
             btnFindCity.setEnabled(true);
             if (isFinishing() || isDestroyed()) return;
@@ -514,6 +523,21 @@ public class MainActivity extends Activity {
                 }
             }
         }
+    }
+
+    private void setLanguage(String language) {
+        if (language.equals(Prefs.getLanguage(this))) {
+            updateLanguageButtons();
+            return;
+        }
+        Prefs.setLanguage(this, language);
+        recreate();
+    }
+
+    private void updateLanguageButtons() {
+        boolean english = Language.isEnglish(this);
+        btnLanguageItalian.setAlpha(english ? 0.65f : 1f);
+        btnLanguageEnglish.setAlpha(english ? 1f : 0.65f);
     }
 
     private void openPayPal() {
@@ -603,7 +627,7 @@ public class MainActivity extends Activity {
     private void populateApps(List<AppEntry> entries) {
         appLabels.clear();
         appPackages.clear();
-        appLabels.add("Nessuna — Home / schermo precedente");
+        appLabels.add(getString(R.string.app_none));
         appPackages.add("");
         for (AppEntry e : entries) {
             appLabels.add(e.label);

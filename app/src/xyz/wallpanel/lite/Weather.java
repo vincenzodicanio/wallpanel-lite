@@ -96,13 +96,16 @@ public final class Weather {
     }
 
     /** Place search through OpenStreetMap Nominatim (user-triggered only, manual search). */
-    public static void searchPlace(final String query, final PlaceCallback callback) {
+    public static void searchPlace(final Context ctx, final String query, final PlaceCallback callback) {
+        final Context app = ctx.getApplicationContext();
         new Thread(() -> {
             Place place = null;
             try {
                 String url = "https://nominatim.openstreetmap.org/search?q="
                         + URLEncoder.encode(query, "UTF-8")
-                        + "&format=jsonv2&limit=1&accept-language=it&addressdetails=1";
+                        + "&format=jsonv2&limit=1&accept-language="
+                        + (Language.isEnglish(ctx) ? "en" : "it")
+                        + "&addressdetails=1";
                 String body = httpGet(url);
                 if (body != null) {
                     JSONArray arr = new JSONArray(body);
@@ -413,38 +416,40 @@ public final class Weather {
                 .apply();
     }
 
-    public static String conditionText(int code) {
+    public static String conditionText(Context ctx, int code) {
+        int res;
         switch (code) {
-            case 0: return "Sereno";
-            case 1: return "Prevalentemente sereno";
-            case 2: return "Parzialmente nuvoloso";
-            case 3: return "Coperto";
+            case 0: res = R.string.w_clear; break;
+            case 1: res = R.string.w_mostly_clear; break;
+            case 2: res = R.string.w_partly_cloudy; break;
+            case 3: res = R.string.w_overcast; break;
             case 45:
-            case 48: return "Nebbia";
+            case 48: res = R.string.w_fog; break;
             case 51:
             case 53:
-            case 55: return "Pioviggine";
+            case 55: res = R.string.w_drizzle; break;
             case 56:
-            case 57: return "Pioviggine gelata";
-            case 61: return "Pioggia debole";
-            case 63: return "Pioggia";
-            case 65: return "Pioggia forte";
+            case 57: res = R.string.w_freezing_drizzle; break;
+            case 61: res = R.string.w_light_rain; break;
+            case 63: res = R.string.w_rain; break;
+            case 65: res = R.string.w_heavy_rain; break;
             case 66:
-            case 67: return "Pioggia gelata";
-            case 71: return "Neve debole";
-            case 73: return "Neve";
-            case 75: return "Neve abbondante";
-            case 77: return "Granelli di neve";
+            case 67: res = R.string.w_freezing_rain; break;
+            case 71: res = R.string.w_light_snow; break;
+            case 73: res = R.string.w_snow; break;
+            case 75: res = R.string.w_heavy_snow; break;
+            case 77: res = R.string.w_snow_grains; break;
             case 80:
             case 81:
-            case 82: return "Rovesci di pioggia";
+            case 82: res = R.string.w_rain_showers; break;
             case 85:
-            case 86: return "Rovesci di neve";
-            case 95: return "Temporale";
+            case 86: res = R.string.w_snow_showers; break;
+            case 95: res = R.string.w_thunderstorm; break;
             case 96:
-            case 99: return "Temporale con grandine";
-            default: return "Tempo variabile";
+            case 99: res = R.string.w_thunderstorm_hail; break;
+            default: res = R.string.w_variable; break;
         }
+        return ctx.getString(res);
     }
 
     public static String conditionEmoji(int code) {

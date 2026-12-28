@@ -17,6 +17,7 @@ public final class Prefs {
     public static final String KEY_PLACE_NAME = "place_name";
     public static final String KEY_PLACE_LAT = "place_lat";
     public static final String KEY_PLACE_LON = "place_lon";
+    public static final String KEY_LANGUAGE = "language";
 
     // Weather cache
     public static final String KEY_W_PROVIDER = "w_provider";
@@ -76,5 +77,18 @@ public final class Prefs {
 
     public static double getPlaceLon(Context c) {
         return sp(c).getFloat(KEY_PLACE_LON, (float) DEFAULT_PLACE_LON);
+    }
+
+    public static String getLanguage(Context c) {
+        String language = sp(c).getString(KEY_LANGUAGE, "it");
+        return "en".equals(language) ? "en" : "it";
+    }
+
+    public static void setLanguage(Context c, String language) {
+        sp(c).edit().putString(KEY_LANGUAGE, "en".equals(language) ? "en" : "it").apply();
+    }
+
+    public static boolean isLanguageSet(Context c) {
+        return sp(c).contains(KEY_LANGUAGE);
     }
 }

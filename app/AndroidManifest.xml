@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="xyz.wallpanel.lite"
-    android:versionCode="14"
-    android:versionName="2.3">
+    android:versionCode="15"
+    android:versionName="2.4">
 
     <uses-sdk
         android:minSdkVersion="23"
@@ -42,15 +42,20 @@
         android:usesCleartextTraffic="false">
 
         <activity
-            android:name=".SplashActivity"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:exported="true"
-            android:theme="@style/SplashTheme">
+            android:name=".LanguageActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|locale"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".SplashActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|locale"
+            android:exported="false"
+            android:theme="@style/SplashTheme" />
 
         <activity
             android:name=".MainActivity"
