@@ -4,19 +4,13 @@ App Android leggera e senza dipendenze esterne per usare un tablet come pannello
 (kiosk) in ambiente Home Assistant o, più in generale, come display sempre accesso con
 screensaver meteo.
 
-**Versione:** 2.0 · **Pacchetto:** `xyz.wallpanel.lite` · **minSdk:** 23 (Android 6.0+) ·
+**Versione:** 2.2 · **Pacchetto:** `xyz.wallpanel.lite` · **minSdk:** 23 (Android 6.0+) ·
 **targetSdk:** 36 (Android 16)
 
 > Progetto **indipendente** ispirato a [WallPanel](https://github.com/alx-uta/wallpanel-android).
 > Non è un fork ufficiale e non è affiliato a WallPanel. Il codice è stato scritto da zero
 > in Java puro e non riutilizza file sorgente del progetto originale (vedi
 > [Fonti, crediti e licenze](#fonti-crediti-e-licenze)).
-
----
-
-## ☕ Offrimi un caffè
-
-[Offrimi un caffè con PayPal](https://paypal.me/vincenzodicanio)
 
 ---
 
@@ -27,10 +21,10 @@ screensaver meteo.
   filtro anti-falso-positivo e sensibilità regolabile da 1 a 10.
 - **Sveglia dello schermo al movimento** quando il display è spento, poi apre l'app scelta.
 - **Screensaver a pieno schermo** dopo un timeout configurabile (5–3600 s, default 60 s):
-  - orologio grande 24h,
-  - data in italiano,
-  - meteo attuale (icona, temperatura, condizioni, min/max, percepita),
-  - **previsioni dei 3 giorni successivi** (giorno, icona, max/min, condizioni, mm pioggia),
+  - orologio 24h e data in italiano sulla **sinistra**,
+  - meteo del giorno sulla **destra** (icona, temperatura, condizioni, min/max, percepita),
+  - **previsioni dei 3 giorni successivi** in fondo allo schermo, con testo ingrandito
+    (giorno, icona, max/min, condizioni, mm pioggia),
   - leggera deriva orizzontale/verticale anti burn-in,
   - uscita al movimento o a un tocco.
 - **Apertura dell'app selezionata** all'uscita dallo screensaver (oppure Home se non
@@ -39,9 +33,6 @@ screensaver meteo.
   alla chiusura dell'activity.
 - **Opzione «Mantieni lo schermo acceso»** fino allo spegnimento manuale.
 - **Diagnostica integrata** nelle impostazioni (ultimi eventi: timer, movimento, aperture).
-- **Splash screen all'apertura** con logo, nome dell'app e link PayPal per le donazioni
-  (`https://paypal.me/vincenzodicanio`); si prosegue alle impostazioni con il pulsante
-  **«No grazie»** (nessun timer automatico).
 - **Zero dipendenze esterne**: niente AndroidX, Kotlin, Gradle, librerie di terze parti.
   Solo API del framework Android e un `build.sh` basato su `aapt2` / `javac` / `d8` / `apksigner`.
 
@@ -146,7 +137,6 @@ wallpanel-lite/
 ├── app/
 │   ├── AndroidManifest.xml
 │   ├── res/
-│   │   ├── layout/activity_splash.xml      splash screen con link donazioni
 │   │   ├── layout/activity_main.xml        impostazioni
 │   │   ├── layout/activity_screensaver.xml  orologio, meteo, previsioni
 │   │   ├── drawable/                       sfondi, pulsanti, icone XML
@@ -159,7 +149,6 @@ wallpanel-lite/
 │       ├── MotionService.java              camera, timer, wake lock, avvio app
 │       ├── Prefs.java                      chiavi SharedPreferences
 │       ├── ScreensaverActivity.java        UI screensaver e previsioni
-│       ├── SplashActivity.java             splash screen e link PayPal
 │       └── Weather.java                    MET Norway + Nominatim + cache
 ├── build.sh                                build APK senza Gradle
 ├── LICENSE                                 Apache License 2.0

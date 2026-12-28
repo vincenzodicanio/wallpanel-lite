@@ -397,32 +397,12 @@
             android:text="Salva impostazioni"
             android:textColor="#04121A" />
 
-        <!-- Supporto -->
-        <LinearLayout style="@style/Card">
-
-            <TextView
-                style="@style/SectionLabel"
-                android:text="DONAZIONI" />
-
-            <TextView
-                android:id="@+id/tvPaypal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:background="?android:attr/selectableItemBackground"
-                android:paddingTop="6dp"
-                android:paddingBottom="6dp"
-                android:text="https://paypal.me/vincenzodicanio"
-                android:textColor="@color/accent"
-                android:textSize="14sp" />
-        </LinearLayout>
-
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="12dp"
             android:gravity="center"
-            android:text="WallPanel Lite 2.0 · ispirato a WallPanel"
+            android:text="WallPanel Lite 2.2 · ispirato a WallPanel"
             android:textColor="@color/text_faint"
             android:textSize="12sp" />
     </LinearLayout>

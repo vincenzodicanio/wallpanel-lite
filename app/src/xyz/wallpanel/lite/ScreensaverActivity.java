@@ -208,7 +208,7 @@ public class ScreensaverActivity extends Activity {
         int w = root.getWidth();
         int h = root.getHeight();
         if (w <= 0 || h <= 0) return;
-        float px = Math.min(w / 3.05f, h / 4.9f);
+        float px = Math.min(w / 5.8f, h / 5.6f);
         clock.setTextSize(TypedValue.COMPLEX_UNIT_PX, px);
     }
 
@@ -242,7 +242,7 @@ public class ScreensaverActivity extends Activity {
         showForecast(d.days);
     }
 
-    /** Shows the next three days below the current weather (tomorrow + 2 days). */
+    /** Shows the next three days below the clock/weather row (tomorrow + 2 days). */
     private void showForecast(List<Weather.DayForecast> days) {
         if (forecastRow == null) return;
         if (days == null || days.isEmpty()) {
