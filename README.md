@@ -4,7 +4,7 @@ App Android leggera e senza dipendenze esterne per usare un tablet come pannello
 (kiosk) in ambiente Home Assistant o, più in generale, come display sempre accesso con
 screensaver meteo.
 
-**Versione:** 1.8 · **Pacchetto:** `xyz.wallpanel.lite` · **minSdk:** 23 (Android 6.0+) ·
+**Versione:** 1.9 · **Pacchetto:** `xyz.wallpanel.lite` · **minSdk:** 23 (Android 6.0+) ·
 **targetSdk:** 36 (Android 16)
 
 > Progetto **indipendente** ispirato a [WallPanel](https://github.com/alx-uta/wallpanel-android).
@@ -39,6 +39,8 @@ screensaver meteo.
   alla chiusura dell'activity.
 - **Opzione «Mantieni lo schermo acceso»** fino allo spegnimento manuale.
 - **Diagnostica integrata** nelle impostazioni (ultimi eventi: timer, movimento, aperture).
+- **Splash screen all'apertura** con logo, nome dell'app e link PayPal per le donazioni
+  (`https://paypal.me/vincenzodicanio`), seguito automaticamente dalle impostazioni.
 - **Zero dipendenze esterne**: niente AndroidX, Kotlin, Gradle, librerie di terze parti.
   Solo API del framework Android e un `build.sh` basato su `aapt2` / `javac` / `d8` / `apksigner`.
 
@@ -143,6 +145,7 @@ wallpanel-lite/
 ├── app/
 │   ├── AndroidManifest.xml
 │   ├── res/
+│   │   ├── layout/activity_splash.xml      splash screen con link donazioni
 │   │   ├── layout/activity_main.xml        impostazioni
 │   │   ├── layout/activity_screensaver.xml  orologio, meteo, previsioni
 │   │   ├── drawable/                       sfondi, pulsanti, icone XML
@@ -155,6 +158,7 @@ wallpanel-lite/
 │       ├── MotionService.java              camera, timer, wake lock, avvio app
 │       ├── Prefs.java                      chiavi SharedPreferences
 │       ├── ScreensaverActivity.java        UI screensaver e previsioni
+│       ├── SplashActivity.java             splash screen e link PayPal
 │       └── Weather.java                    MET Norway + Nominatim + cache
 ├── build.sh                                build APK senza Gradle
 ├── LICENSE                                 Apache License 2.0

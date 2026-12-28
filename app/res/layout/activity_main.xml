@@ -422,7 +422,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:gravity="center"
-            android:text="WallPanel Lite 1.8 · ispirato a WallPanel"
+            android:text="WallPanel Lite 1.9 · ispirato a WallPanel"
             android:textColor="@color/text_faint"
             android:textSize="12sp" />
     </LinearLayout>
