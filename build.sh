@@ -57,8 +57,8 @@ echo ">> aapt2 link"
   --java build/gen \
   --min-sdk-version 23 \
   --target-sdk-version 36 \
-  --version-code 10 \
-  --version-name 1.9 \
+  --version-code 11 \
+  --version-name 2.0 \
   --auto-add-overlay
 
 # --- 3. Compile Java -------------------------------------------------------------------
