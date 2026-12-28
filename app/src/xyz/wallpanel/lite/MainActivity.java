@@ -35,8 +35,7 @@ public class MainActivity extends Activity {
     private static final int REQ_NOTIF = 102;
 
     private static final String PAYPAL_URL =
-            "https://www.paypal.com/donate/?business=vincenzodicanio%40gmail.com"
-                    + "&no_recurring=0&item_name=Offrimi+un+caff%C3%A8";
+            "https://www.paypal.com/donate/?business=vincenzodicanio@gmail.com";
 
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private SharedPreferences prefs;
@@ -63,7 +62,7 @@ public class MainActivity extends Activity {
     private TextView permBatteryStatus;
     private Button btnBattery;
     private Button btnSave;
-    private Button btnPaypal;
+    private TextView tvPaypal;
     private TextView diagText;
 
     private final List<String> appLabels = new ArrayList<>();
@@ -122,7 +121,7 @@ public class MainActivity extends Activity {
         permBatteryStatus = findViewById(R.id.permBatteryStatus);
         btnBattery = findViewById(R.id.btnBattery);
         btnSave = findViewById(R.id.btnSave);
-        btnPaypal = findViewById(R.id.btnPaypal);
+        tvPaypal = findViewById(R.id.tvPaypal);
         diagText = findViewById(R.id.diagText);
 
         // Initial values from saved settings.
@@ -193,7 +192,7 @@ public class MainActivity extends Activity {
 
         btnBattery.setOnClickListener(v -> openBatterySettings());
 
-        btnPaypal.setOnClickListener(v -> openPayPal());
+        tvPaypal.setOnClickListener(v -> openPayPal());
 
         setupEdgeToEdge();
         loadApps();
