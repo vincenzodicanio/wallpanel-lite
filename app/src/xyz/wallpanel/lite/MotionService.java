@@ -140,8 +140,8 @@ public class MotionService extends Service {
                     reloadConfig();
                     break;
                 case ACTION_SCREENSAVER_TAP:
-                    Diag.log(MotionService.this, "Tocco sullo screensaver");
-                    exitScreensaver();
+                    Diag.log(MotionService.this, "Tocco sullo screensaver: uscita immediata");
+                    exitScreensaverImmediately();
                     break;
                 case ACTION_SCREENSAVER_CLOSED:
                     if (idleDeadline == 0L) resetIdleTimer();
@@ -348,12 +348,30 @@ public class MotionService extends Service {
     // Motion handling
     // ------------------------------------------------------------------------------------
 
+    private final Runnable delayedMotionExit = new Runnable() {
+        @Override
+        public void run() {
+            if (!running || App.mainActivityVisible) return;
+            if (App.screensaverVisible) {
+                exitScreensaverImmediately();
+            }
+        }
+    };
+
     /** Called on the main thread when the camera detects motion. */
     private void onMotionDetected() {
         if (!running || App.mainActivityVisible) return;
         boolean interactive = pm.isInteractive();
         if (App.screensaverVisible || !interactive) {
-            exitScreensaver();
+            mainHandler.removeCallbacks(delayedMotionExit);
+            int delaySec = Prefs.getExitDelaySec(MotionService.this);
+            if (delaySec <= 0) {
+                exitScreensaverImmediately();
+            } else {
+                Diag.log(MotionService.this,
+                        "Movimento sullo screensaver: uscita tra " + delaySec + "s");
+                mainHandler.postDelayed(delayedMotionExit, delaySec * 1000L);
+            }
         } else {
             // Motion while the configured app is open must not postpone the screensaver:
             // the cycle is app -> timeout -> screensaver -> motion -> app.
@@ -368,8 +386,9 @@ public class MotionService extends Service {
     }
 
     /** Wake the screen if needed, dismiss the screensaver, launch the configured app. */
-    private void exitScreensaver() {
+    private void exitScreensaverImmediately() {
         if (!running) return;
+        mainHandler.removeCallbacks(delayedMotionExit);
         Diag.log(this, "Esco dallo screensaver → apro l'app");
         if (!pm.isInteractive()) wakeScreen();
         App.screensaverVisible = false;

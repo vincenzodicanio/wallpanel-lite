@@ -194,6 +194,39 @@
                 android:textSize="12sp" />
 
             <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/exit_delay_label"
+                android:textColor="@color/text"
+                android:textSize="15sp" />
+
+            <EditText
+                android:id="@+id/exitDelayEdit"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_field"
+                android:hint="0"
+                android:imeOptions="actionDone"
+                android:inputType="number"
+                android:maxLength="4"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:singleLine="true"
+                android:textColor="@color/text"
+                android:textColorHint="@color/text_faint"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/exit_delay_help"
+                android:textColor="@color/text_faint"
+                android:textSize="12sp" />
+
+            <TextView
                 android:id="@+id/sensLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

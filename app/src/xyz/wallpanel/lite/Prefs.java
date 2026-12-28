@@ -12,6 +12,7 @@ public final class Prefs {
     public static final String KEY_MOTION = "motion_enabled";
     public static final String KEY_SENSITIVITY = "sensitivity";
     public static final String KEY_TIMEOUT = "timeout_sec";
+    public static final String KEY_EXIT_DELAY_SEC = "exit_delay_sec";
     public static final String KEY_TARGET_PACKAGE = "target_package";
     public static final String KEY_KEEP_ON = "keep_screen_on";
     public static final String KEY_PLACE_NAME = "place_name";
@@ -55,6 +56,10 @@ public final class Prefs {
 
     public static int getTimeoutSec(Context c) {
         return clamp(sp(c).getInt(KEY_TIMEOUT, 60), 5, 3600);
+    }
+
+    public static int getExitDelaySec(Context c) {
+        return clamp(sp(c).getInt(KEY_EXIT_DELAY_SEC, 0), 0, 3600);
     }
 
     public static String getTargetPackage(Context c) {

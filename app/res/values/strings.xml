@@ -29,6 +29,8 @@
     <string name="switch_keep_on">Mantieni lo schermo acceso (fino allo spegnimento manuale)</string>
     <string name="timeout_label">Screensaver dopo (secondi dall\'ultima apertura dell\'app)</string>
     <string name="timeout_help">Valore tra 5 e 3600 secondi. Default: 60. Il movimento non rimanda più il timer: allo scadere parte lo screensaver, il movimento lo chiude e riapre l\'app.</string>
+    <string name="exit_delay_label">Ritardo uscita movimento (secondi)</string>
+    <string name="exit_delay_help">Intervallo applicato solo al movimento rilevato dalla fotocamera mentre lo screensaver è visibile. 0 = uscita immediata. Il tocco sullo schermo esce sempre subito.</string>
     <string name="sens_initial">Sensibilità: 5/10</string>
     <string name="section_app">APP DA MOSTRARE AL RISVEGLIO</string>
     <string name="app_help">Quando la fotocamera rileva movimento esce dallo screensaver e apre questa app. Con «Nessuna» torna alla schermata Home.</string>
@@ -49,7 +51,7 @@
     <string name="diag_empty">(nessun evento)</string>
     <string name="btn_save">Salva impostazioni</string>
     <string name="section_donations">DONAZIONI</string>
-    <string name="main_footer">WallPanel Lite 2.4 · ispirato a WallPanel</string>
+    <string name="main_footer">WallPanel Lite 2.5 · ispirato a WallPanel</string>
 
     <string name="location_prefix">Località: %1$s</string>
     <string name="app_none">Nessuna — Home / schermo precedente</string>

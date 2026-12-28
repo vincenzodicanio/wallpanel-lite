@@ -48,6 +48,7 @@ public class MainActivity extends Activity {
     private TextView sensLabel;
     private SeekBar sensSeek;
     private EditText timeoutEdit;
+    private EditText exitDelayEdit;
     private Spinner appSpinner;
     private EditText cityInput;
     private Button btnFindCity;
@@ -110,6 +111,7 @@ public class MainActivity extends Activity {
         sensLabel = findViewById(R.id.sensLabel);
         sensSeek = findViewById(R.id.sensSeek);
         timeoutEdit = findViewById(R.id.timeoutEdit);
+        exitDelayEdit = findViewById(R.id.exitDelayEdit);
         appSpinner = findViewById(R.id.appSpinner);
         cityInput = findViewById(R.id.cityInput);
         btnFindCity = findViewById(R.id.btnFindCity);
@@ -135,6 +137,7 @@ public class MainActivity extends Activity {
         sensSeek.setProgress(sens - 1);
         updateSensitivityLabel(sens);
         timeoutEdit.setText(String.valueOf(Prefs.getTimeoutSec(this)));
+        exitDelayEdit.setText(String.valueOf(Prefs.getExitDelaySec(this)));
         cityInput.setText(Prefs.getPlaceName(this));
         locationText.setText(getString(R.string.location_prefix, Prefs.getPlaceName(this)));
 
@@ -367,6 +370,22 @@ public class MainActivity extends Activity {
         }
 
         final int timeoutSec = timeout;
+
+        int exitDelay;
+        try {
+            exitDelay = Integer.parseInt(exitDelayEdit.getText().toString().trim());
+        } catch (Exception e) {
+            exitDelay = -1;
+        }
+        if (exitDelay < 0 || exitDelay > 3600) {
+            exitDelay = Prefs.getExitDelaySec(this);
+            exitDelayEdit.setText(String.valueOf(exitDelay));
+            Toast.makeText(this,
+                    "Ritardo non valido: inserisci un valore tra 0 e 3600 secondi. Uso " + exitDelay + "s.",
+                    Toast.LENGTH_LONG).show();
+        }
+        final int exitDelaySec = exitDelay;
+
         final boolean motion = motionSwitch.isChecked();
         final int sens = sensSeek.getProgress() + 1;
         final boolean keepOn = keepOnSwitch.isChecked();
@@ -393,21 +412,22 @@ public class MainActivity extends Activity {
                             "Località \"" + city + "\" non trovata: mantengo " + savedPlace,
                             Toast.LENGTH_LONG).show();
                 }
-                saveSettings(motion, sens, timeoutSec, keepOn, targetPkg);
+                saveSettings(motion, sens, timeoutSec, exitDelaySec, keepOn, targetPkg);
                 if (after != null) after.run();
             });
         } else {
-            saveSettings(motion, sens, timeoutSec, keepOn, targetPkg);
+            saveSettings(motion, sens, timeoutSec, exitDelaySec, keepOn, targetPkg);
             if (after != null) after.run();
         }
     }
 
-    private void saveSettings(boolean motion, int sens, int timeoutSec, boolean keepOn,
-                              String targetPkg) {
+    private void saveSettings(boolean motion, int sens, int timeoutSec, int exitDelaySec,
+                              boolean keepOn, String targetPkg) {
         prefs.edit()
                 .putBoolean(Prefs.KEY_MOTION, motion)
                 .putInt(Prefs.KEY_SENSITIVITY, Prefs.clamp(sens, 1, 10))
                 .putInt(Prefs.KEY_TIMEOUT, Prefs.clamp(timeoutSec, 5, 3600))
+                .putInt(Prefs.KEY_EXIT_DELAY_SEC, Prefs.clamp(exitDelaySec, 0, 3600))
                 .putBoolean(Prefs.KEY_KEEP_ON, keepOn)
                 .putString(Prefs.KEY_TARGET_PACKAGE, targetPkg == null ? "" : targetPkg)
                 .apply();

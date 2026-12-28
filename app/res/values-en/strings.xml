@@ -29,6 +29,8 @@
     <string name="switch_keep_on">Keep screen on (until manually turned off)</string>
     <string name="timeout_label">Screensaver after (seconds since the app was last opened)</string>
     <string name="timeout_help">Value between 5 and 3600 seconds. Default: 60. Motion no longer resets the timer: when it expires the screensaver starts, motion dismisses it and reopens the app.</string>
+    <string name="exit_delay_label">Motion exit delay (seconds)</string>
+    <string name="exit_delay_help">Delay applied only to camera motion detected while the screensaver is visible. 0 = immediate exit. Tapping the screen always exits immediately.</string>
     <string name="sens_initial">Sensitivity: 5/10</string>
     <string name="section_app">APP TO SHOW ON WAKE</string>
     <string name="app_help">When the camera detects motion it exits the screensaver and opens this app. With “None” it returns to the Home screen.</string>
@@ -49,7 +51,7 @@
     <string name="diag_empty">(no events)</string>
     <string name="btn_save">Save settings</string>
     <string name="section_donations">DONATIONS</string>
-    <string name="main_footer">WallPanel Lite 2.4 · inspired by WallPanel</string>
+    <string name="main_footer">WallPanel Lite 2.5 · inspired by WallPanel</string>
 
     <string name="location_prefix">Location: %1$s</string>
     <string name="app_none">None — Home / previous screen</string>
