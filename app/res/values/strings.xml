@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WallPanel Lite</string>
+    <string name="notif_channel">Servizio rilevamento movimento</string>
+    <string name="notif_title">WallPanel Lite attivo</string>
+    <string name="notif_text">Rilevamento movimento con fotocamera frontale</string>
+    <string name="notif_stop">Ferma</string>
+</resources>
