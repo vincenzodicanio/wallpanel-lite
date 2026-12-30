@@ -30,7 +30,13 @@
     <string name="timeout_label">Screensaver after (seconds since the app was last opened)</string>
     <string name="timeout_help">Value between 5 and 3600 seconds. Default: 60. Motion no longer resets the timer: when it expires the screensaver starts, motion dismisses it and reopens the app.</string>
     <string name="exit_delay_label">Motion exit delay (seconds)</string>
-    <string name="exit_delay_help">Delay applied only to camera motion detected while the screensaver is visible. 0 = immediate exit. Tapping the screen always exits immediately.</string>
+    <string name="exit_delay_help">Delay applied only to camera motion detected while the screensaver is visible. 0 = immediate exit. Tapping exits immediately, but waits 2 seconds when a web page is set.</string>
+    <string name="screensaver_url_label">Web page in screensaver (optional)</string>
+    <string name="screensaver_url_hint">https://example.com/page</string>
+    <string name="screensaver_url_help">When set, the web page appears below the clock and weather instead of the forecast. Use an HTTPS address; tap the screen to exit (after 2 seconds).</string>
+    <string name="screensaver_web_fullscreen">Full screen</string>
+    <string name="screensaver_web_fullscreen_help">When enabled, the web page fills the whole screen and replaces clock, weather and forecast.</string>
+    <string name="screensaver_url_invalid">Invalid address: enter a complete HTTPS link.</string>
     <string name="sens_initial">Sensitivity: 5/10</string>
     <string name="section_app">APP TO SHOW ON WAKE</string>
     <string name="app_help">When the camera detects motion it exits the screensaver and opens this app. With “None” it returns to the Home screen.</string>
@@ -51,7 +57,7 @@
     <string name="diag_empty">(no events)</string>
     <string name="btn_save">Save settings</string>
     <string name="section_donations">DONATIONS</string>
-    <string name="main_footer">WallPanel Lite 2.5 · inspired by WallPanel</string>
+    <string name="main_footer">WallPanel Lite 2.6 · inspired by WallPanel</string>
 
     <string name="location_prefix">Location: %1$s</string>
     <string name="app_none">None — Home / previous screen</string>

@@ -4,7 +4,7 @@ App Android leggera e senza dipendenze esterne per usare un tablet come pannello
 (kiosk) in ambiente Home Assistant o, più in generale, come display sempre accesso con
 screensaver meteo.
 
-**Versione:** 2.2 · **Pacchetto:** `xyz.wallpanel.lite` · **minSdk:** 23 (Android 6.0+) ·
+**Versione:** 2.6 · **Pacchetto:** `xyz.wallpanel.lite` · **minSdk:** 23 (Android 6.0+) ·
 **targetSdk:** 36 (Android 16)
 
 > Progetto **indipendente** ispirato a [WallPanel](https://github.com/alx-uta/wallpanel-android).
@@ -21,12 +21,21 @@ screensaver meteo.
   filtro anti-falso-positivo e sensibilità regolabile da 1 a 10.
 - **Sveglia dello schermo al movimento** quando il display è spento, poi apre l'app scelta.
 - **Screensaver a pieno schermo** dopo un timeout configurabile (5–3600 s, default 60 s):
-  - orologio 24h e data in italiano sulla **sinistra**,
+  - orologio 24h e data localizzati sulla **sinistra**,
   - meteo del giorno sulla **destra** (icona, temperatura, condizioni, min/max, percepita),
   - **previsioni dei 3 giorni successivi** in fondo allo schermo, con testo ingrandito
     (giorno, icona, max/min, condizioni, mm pioggia),
+  - **pagina web facoltativa** (solo HTTPS) sotto orologio e meteo al posto delle
+    previsioni, oppure **a tutto schermo** al posto dell'intero contenuto,
   - leggera deriva orizzontale/verticale anti burn-in,
-  - uscita al movimento o a un tocco.
+  - uscita al movimento o a un tocco; con una pagina web impostata il tocco attende
+    2 secondi prima di uscire.
+- **Ritardo uscita movimento** configurabile (0–3600 s, default 0): applicato solo al
+  movimento rilevato dalla fotocamera mentre lo screensaver è visibile.
+- **Lingua italiana e inglese**: scelta al primo avvio, modificabile in qualsiasi momento
+  dalle impostazioni.
+- **Splash screen PayPal** senza timer all'avvio, con pulsante «No grazie», e link
+  `https://paypal.me/vincenzodicanio` nella sezione donazioni delle impostazioni.
 - **Apertura dell'app selezionata** all'uscita dallo screensaver (oppure Home se non
   configurata).
 - **Foreground service** con tipo `camera` e notifica persistente; il servizio sopravvive
@@ -54,7 +63,8 @@ adb install -r WallPanelLite.apk
 
 ## Primo avvio e permessi
 
-Al primo avvio, nella scheda **Permessi e affidabilità**, concede:
+Al primo avvio scegli la lingua (**Italiano** o **English**), poi puoi chiudere lo splash
+PayPal con **No grazie**. Nella sezione **Permessi e affidabilità** concede:
 
 | Permesso | Perché serve |
 |---|---|
@@ -65,11 +75,15 @@ Al primo avvio, nella scheda **Permessi e affidabilità**, concede:
 
 Poi imposta:
 
-1. sensibilità del movimento (1–10, default 5);
-2. timeout dello screensaver in secondi (default 60);
-3. app da aprire al risveglio (elenco delle app avviabili installate);
-4. città per il meteo (ricerca manuale);
-5. mostra schermo (opzionale), salva e premi **Avvia servizio**.
+1. lingua dell'app (Italiano / English);
+2. sensibilità del movimento (1–10, default 5);
+3. timeout dello screensaver in secondi (default 60);
+4. ritardo di uscita al movimento (default 0 = immediato);
+5. pagina web facoltativa nello screensaver (URL completo `https://…`) e relativa opzione
+   **A tutto schermo**;
+6. app da aprire al risveglio (elenco delle app avviabili installate);
+7. città per il meteo (ricerca manuale);
+8. mostra schermo (opzionale), salva e premi **Avvia servizio**.
 
 L'app **non** chiede il permesso di posizione: vengono salvate solo le coordinate della
 città cercata. Non avvia il servizio al boot: l'avvio è manuale dal pulsante nell'app.
@@ -87,6 +101,11 @@ città cercata. Non avvia il servizio al boot: l'avvio è manuale dal pulsante n
 - Un watchdog riarma il timer se per qualsiasi motivo venisse perso.
 - Lo screensaver chiude tramite broadcast interno e ricarica il meteo ogni 30 minuti,
   mostrando l'ultimo dato in cache se la rete non è disponibile.
+- Se è impostata una pagina web, lo screensaver la carica in un `WebView` (JavaScript e
+  DOM storage abilitati, solo HTTPS) e nasconde le previsioni; in modalità **A tutto
+  schermo** sostituisce orologio, meteo e previsioni. Il tocco esce dopo 2 secondi; senza
+  pagina web esce subito. Il ritardo configurabile per il movimento si applica solo alla
+  fotocamera e non al tocco.
 
 ## Note e limiti
 
@@ -96,6 +115,8 @@ città cercata. Non avvia il servizio al boot: l'avvio è manuale dal pulsante n
   risveglio al movimento da display spento va verificato sul dispositivo specifico.
 - Il meteo richiede connessione Internet; senza rete lo screensaver mostra l'ultimo dato
   salvato.
+- La pagina web nello screensaver richiede connessione Internet e un indirizzo HTTPS
+  completo; il contenuto e la disponibilità del sito dipendono da servizi esterni.
 - Il timeout è un timer dall'ultima apertura dell'app/screensaver, non un timer di
   inattività basato sul movimento.
 - Il progetto non include avvio automatico al boot né configurazione remota via MQTT/HTTP.
@@ -138,17 +159,21 @@ wallpanel-lite/
 │   ├── AndroidManifest.xml
 │   ├── res/
 │   │   ├── layout/activity_main.xml        impostazioni
-│   │   ├── layout/activity_screensaver.xml  orologio, meteo, previsioni
+│   │   ├── layout/activity_screensaver.xml  orologio, meteo, previsioni, web
 │   │   ├── drawable/                       sfondi, pulsanti, icone XML
-│   │   └── values/                         colori, stili, stringhe
+│   │   ├── values/                         colori, stili, stringhe (italiano)
+│   │   └── values-en/                      stringhe inglesi
 │   └── src/xyz/wallpanel/lite/
 │       ├── App.java                        canale notifiche, flag di stato
 │       ├── Diag.java                       buffer diagnostico locale
+│       ├── Language.java                   selezione lingua IT/EN
+│       ├── LanguageActivity.java           scelta lingua al primo avvio
 │       ├── MainActivity.java               impostazioni, permessi, app, città
 │       ├── MotionDetector.java             differenza griglia luminosa 16×12
 │       ├── MotionService.java              camera, timer, wake lock, avvio app
 │       ├── Prefs.java                      chiavi SharedPreferences
-│       ├── ScreensaverActivity.java        UI screensaver e previsioni
+│       ├── ScreensaverActivity.java        UI screensaver, meteo e WebView
+│       ├── SplashActivity.java             splash PayPal senza timer
 │       └── Weather.java                    MET Norway + Nominatim + cache
 ├── build.sh                                build APK senza Gradle
 ├── LICENSE                                 Apache License 2.0

@@ -19,6 +19,8 @@ public final class Prefs {
     public static final String KEY_PLACE_LAT = "place_lat";
     public static final String KEY_PLACE_LON = "place_lon";
     public static final String KEY_LANGUAGE = "language";
+    public static final String KEY_SCREENSAVER_URL = "screensaver_url";
+    public static final String KEY_SCREENSAVER_WEB_FULLSCREEN = "screensaver_web_fullscreen";
 
     // Weather cache
     public static final String KEY_W_PROVIDER = "w_provider";
@@ -95,5 +97,14 @@ public final class Prefs {
 
     public static boolean isLanguageSet(Context c) {
         return sp(c).contains(KEY_LANGUAGE);
+    }
+
+    public static String getScreensaverUrl(Context c) {
+        String url = sp(c).getString(KEY_SCREENSAVER_URL, "");
+        return url == null ? "" : url.trim();
+    }
+
+    public static boolean isScreensaverWebFullscreen(Context c) {
+        return sp(c).getBoolean(KEY_SCREENSAVER_WEB_FULLSCREEN, false);
     }
 }

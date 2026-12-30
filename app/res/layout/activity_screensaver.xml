@@ -20,6 +20,7 @@
 
         <!-- Riga superiore centrata: ora e data a sinistra, meteo del giorno a destra -->
         <LinearLayout
+            android:id="@+id/topPanel"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
@@ -305,6 +306,7 @@
             android:textSize="13sp" />
 
         <TextView
+            android:id="@+id/weatherCredit"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -320,4 +322,10 @@
             android:textColor="#475569"
             android:textSize="12sp" />
     </LinearLayout>
+
+    <WebView
+        android:id="@+id/pageWebView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
 </FrameLayout>

@@ -16,6 +16,12 @@ import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.view.MotionEvent;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextClock;
 import android.widget.TextView;
@@ -37,6 +43,9 @@ public class ScreensaverActivity extends Activity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private View root;
     private LinearLayout content;
+    private View topPanel;
+    private WebView pageWebView;
+    private TextView weatherCredit;
     private TextClock clock;
     private TextView dateText;
     private TextView locationText;
@@ -77,6 +86,20 @@ public class ScreensaverActivity extends Activity {
         }
     };
 
+    private final Handler tapHandler = new Handler(Looper.getMainLooper());
+
+    private final Runnable delayedTapExit = new Runnable() {
+        @Override
+        public void run() {
+            if (MotionService.running) {
+                sendBroadcast(new Intent(MotionService.ACTION_SCREENSAVER_TAP)
+                        .setPackage(getPackageName()));
+            } else {
+                finish();
+            }
+        }
+    };
+
     private final Runnable driftRunnable = new Runnable() {
         @Override
         public void run() {
@@ -100,6 +123,9 @@ public class ScreensaverActivity extends Activity {
         setContentView(R.layout.activity_screensaver);
         root = findViewById(R.id.root);
         content = findViewById(R.id.content);
+        topPanel = findViewById(R.id.topPanel);
+        pageWebView = findViewById(R.id.pageWebView);
+        weatherCredit = findViewById(R.id.weatherCredit);
         clock = findViewById(R.id.clockText);
         dateText = findViewById(R.id.dateText);
         locationText = findViewById(R.id.locationText);
@@ -122,14 +148,8 @@ public class ScreensaverActivity extends Activity {
 
         App.screensaverVisible = true;
 
-        root.setOnClickListener(v -> {
-            if (MotionService.running) {
-                sendBroadcast(new Intent(MotionService.ACTION_SCREENSAVER_TAP)
-                        .setPackage(getPackageName()));
-            } else {
-                finish();
-            }
-        });
+        root.setOnClickListener(v -> requestTapExit());
+        setupWebPage();
 
         root.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
                 updateClockSize());
@@ -204,6 +224,98 @@ public class ScreensaverActivity extends Activity {
         }
     }
 
+    private void requestTapExit() {
+        tapHandler.removeCallbacks(delayedTapExit);
+        if (!Prefs.getScreensaverUrl(this).isEmpty()) {
+            tapHandler.postDelayed(delayedTapExit, 2000L);
+        } else {
+            delayedTapExit.run();
+        }
+    }
+
+    private void setupWebPage() {
+        final String url = Prefs.getScreensaverUrl(this);
+        if (url.isEmpty()) return;
+
+        android.view.ViewParent oldParent = pageWebView.getParent();
+        if (oldParent instanceof android.view.ViewGroup) {
+            ((android.view.ViewGroup) oldParent).removeView(pageWebView);
+        }
+
+        if (Prefs.isScreensaverWebFullscreen(this)) {
+            content.setVisibility(View.GONE);
+
+            FrameLayout.LayoutParams fullParams = new FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.MATCH_PARENT);
+            ((android.view.ViewGroup) root).addView(pageWebView, fullParams);
+            pageWebView.setVisibility(View.VISIBLE);
+        } else {
+            content.setVisibility(View.VISIBLE);
+            LinearLayout.LayoutParams topParams = (LinearLayout.LayoutParams) topPanel.getLayoutParams();
+            topParams.height = LinearLayout.LayoutParams.WRAP_CONTENT;
+            topParams.weight = 0f;
+            topPanel.setLayoutParams(topParams);
+
+            LinearLayout.LayoutParams webParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f);
+            webParams.topMargin = Math.round(12f * getResources().getDisplayMetrics().density);
+            content.addView(pageWebView, 1, webParams);
+            pageWebView.setVisibility(View.VISIBLE);
+            forecastRow.setVisibility(View.GONE);
+            weatherUpdated.setVisibility(View.GONE);
+        }
+
+        WebSettings settings = pageWebView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(false);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        pageWebView.setBackgroundColor(android.graphics.Color.WHITE);
+        pageWebView.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                return !isHttpsPage(request.getUrl().toString());
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String nextUrl) {
+                return !isHttpsPage(nextUrl);
+            }
+        });
+
+        final float tapSlop = 32f * getResources().getDisplayMetrics().density;
+        final float[] down = new float[2];
+        final long[] downAt = new long[1];
+        pageWebView.setOnTouchListener((v, event) -> {
+            if (event.getAction() == MotionEvent.ACTION_DOWN) {
+                down[0] = event.getX();
+                down[1] = event.getY();
+                downAt[0] = System.currentTimeMillis();
+            } else if (event.getAction() == MotionEvent.ACTION_UP) {
+                float dx = event.getX() - down[0];
+                float dy = event.getY() - down[1];
+                if (System.currentTimeMillis() - downAt[0] < 600L
+                        && dx * dx + dy * dy < tapSlop * tapSlop) {
+                    requestTapExit();
+                    return true;
+                }
+            }
+            return false;
+        });
+        pageWebView.loadUrl(url);
+    }
+
+    private boolean isHttpsPage(String value) {
+        try {
+            android.net.Uri uri = android.net.Uri.parse(value);
+            return "https".equalsIgnoreCase(uri.getScheme()) && uri.getHost() != null;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     private void updateClockSize() {
         if (root == null || clock == null) return;
         int w = root.getWidth();
@@ -248,6 +360,10 @@ public class ScreensaverActivity extends Activity {
     /** Shows the next three days below the clock/weather row (tomorrow + 2 days). */
     private void showForecast(List<Weather.DayForecast> days) {
         if (forecastRow == null) return;
+        if (!Prefs.getScreensaverUrl(this).isEmpty()) {
+            forecastRow.setVisibility(View.GONE);
+            return;
+        }
         if (days == null || days.isEmpty()) {
             forecastRow.setVisibility(View.GONE);
             return;
@@ -345,6 +461,7 @@ public class ScreensaverActivity extends Activity {
         handler.removeCallbacks(dateTicker);
         handler.removeCallbacks(weatherTicker);
         handler.removeCallbacks(driftRunnable);
+        tapHandler.removeCallbacks(delayedTapExit);
     }
 
     @Override
@@ -358,6 +475,7 @@ public class ScreensaverActivity extends Activity {
         App.screensaverVisible = false;
         Diag.log(this, "Screensaver chiuso");
         handler.removeCallbacksAndMessages(null);
+        tapHandler.removeCallbacks(delayedTapExit);
         try {
             unregisterReceiver(dismissReceiver);
         } catch (Exception ignored) {

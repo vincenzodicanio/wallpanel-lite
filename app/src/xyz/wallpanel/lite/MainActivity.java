@@ -49,6 +49,8 @@ public class MainActivity extends Activity {
     private SeekBar sensSeek;
     private EditText timeoutEdit;
     private EditText exitDelayEdit;
+    private EditText screensaverUrlEdit;
+    private Switch screensaverWebFullscreenSwitch;
     private Spinner appSpinner;
     private EditText cityInput;
     private Button btnFindCity;
@@ -112,6 +114,8 @@ public class MainActivity extends Activity {
         sensSeek = findViewById(R.id.sensSeek);
         timeoutEdit = findViewById(R.id.timeoutEdit);
         exitDelayEdit = findViewById(R.id.exitDelayEdit);
+        screensaverUrlEdit = findViewById(R.id.screensaverUrlEdit);
+        screensaverWebFullscreenSwitch = findViewById(R.id.screensaverWebFullscreenSwitch);
         appSpinner = findViewById(R.id.appSpinner);
         cityInput = findViewById(R.id.cityInput);
         btnFindCity = findViewById(R.id.btnFindCity);
@@ -138,6 +142,9 @@ public class MainActivity extends Activity {
         updateSensitivityLabel(sens);
         timeoutEdit.setText(String.valueOf(Prefs.getTimeoutSec(this)));
         exitDelayEdit.setText(String.valueOf(Prefs.getExitDelaySec(this)));
+        screensaverUrlEdit.setText(Prefs.getScreensaverUrl(this));
+        screensaverWebFullscreenSwitch.setChecked(Prefs.isScreensaverWebFullscreen(this));
+        screensaverWebFullscreenSwitch.setEnabled(!Prefs.getScreensaverUrl(this).isEmpty());
         cityInput.setText(Prefs.getPlaceName(this));
         locationText.setText(getString(R.string.location_prefix, Prefs.getPlaceName(this)));
 
@@ -148,6 +155,22 @@ public class MainActivity extends Activity {
                 this, android.R.layout.simple_spinner_item, appLabels);
         initialAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         appSpinner.setAdapter(initialAdapter);
+
+        screensaverUrlEdit.addTextChangedListener(new android.text.TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                screensaverWebFullscreenSwitch.setEnabled(s.toString().trim().length() > 0);
+                if (s.toString().trim().isEmpty()) {
+                    screensaverWebFullscreenSwitch.setChecked(false);
+                }
+            }
+
+            @Override
+            public void afterTextChanged(android.text.Editable s) {}
+        });
 
         sensSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
@@ -385,6 +408,19 @@ public class MainActivity extends Activity {
                     Toast.LENGTH_LONG).show();
         }
         final int exitDelaySec = exitDelay;
+        final String screensaverUrl = screensaverUrlEdit.getText().toString().trim();
+        final boolean screensaverWebFullscreen = screensaverUrl.isEmpty()
+                ? false : screensaverWebFullscreenSwitch.isChecked();
+        if (!screensaverUrl.isEmpty()) {
+            Uri pageUri = Uri.parse(screensaverUrl);
+            if (!"https".equalsIgnoreCase(pageUri.getScheme())
+                    || pageUri.getHost() == null || pageUri.getHost().isEmpty()) {
+                screensaverUrlEdit.setError(getString(R.string.screensaver_url_invalid));
+                screensaverUrlEdit.requestFocus();
+                return;
+            }
+        }
+        screensaverUrlEdit.setError(null);
 
         final boolean motion = motionSwitch.isChecked();
         final int sens = sensSeek.getProgress() + 1;
@@ -412,22 +448,27 @@ public class MainActivity extends Activity {
                             "Località \"" + city + "\" non trovata: mantengo " + savedPlace,
                             Toast.LENGTH_LONG).show();
                 }
-                saveSettings(motion, sens, timeoutSec, exitDelaySec, keepOn, targetPkg);
+                saveSettings(motion, sens, timeoutSec, exitDelaySec, screensaverUrl,
+                        screensaverWebFullscreen, keepOn, targetPkg);
                 if (after != null) after.run();
             });
         } else {
-            saveSettings(motion, sens, timeoutSec, exitDelaySec, keepOn, targetPkg);
+            saveSettings(motion, sens, timeoutSec, exitDelaySec, screensaverUrl,
+                    screensaverWebFullscreen, keepOn, targetPkg);
             if (after != null) after.run();
         }
     }
 
     private void saveSettings(boolean motion, int sens, int timeoutSec, int exitDelaySec,
+                              String screensaverUrl, boolean screensaverWebFullscreen,
                               boolean keepOn, String targetPkg) {
         prefs.edit()
                 .putBoolean(Prefs.KEY_MOTION, motion)
                 .putInt(Prefs.KEY_SENSITIVITY, Prefs.clamp(sens, 1, 10))
                 .putInt(Prefs.KEY_TIMEOUT, Prefs.clamp(timeoutSec, 5, 3600))
                 .putInt(Prefs.KEY_EXIT_DELAY_SEC, Prefs.clamp(exitDelaySec, 0, 3600))
+                .putString(Prefs.KEY_SCREENSAVER_URL, screensaverUrl == null ? "" : screensaverUrl)
+                .putBoolean(Prefs.KEY_SCREENSAVER_WEB_FULLSCREEN, screensaverWebFullscreen)
                 .putBoolean(Prefs.KEY_KEEP_ON, keepOn)
                 .putString(Prefs.KEY_TARGET_PACKAGE, targetPkg == null ? "" : targetPkg)
                 .apply();
